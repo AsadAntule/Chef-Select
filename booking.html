@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+     <meta charset="UTF-8">
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <title>Booking | ChefSelect</title>
+     <link rel="stylesheet" href="style.css">
+     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body onload="loadBookingData()">
+
+     <!-- Navigation -->
+     <nav class="navbar solid-nav">
+          <div class="logo">
+               <span class="logo-icon">👨‍🍳</span>
+               ChefSelect
+          </div>
+          <ul class="nav-links">
+               <li><a href="index.html">Home</a></li>
+               <li><a href="index.html#about">About Us</a></li>
+               <li><a href="index.html#features">Features</a></li>
+               <li><a href="menu.html">Menu</a></li>
+          </ul>
+     </nav>
+
+     <!-- Booking Section -->
+     <section class="booking-section warm-bg">
+          <div class="container booking-container">
+
+               <div class="booking-card glass-form">
+                    <div class="booking-header">
+                         <h2>Book Your Private Chef</h2>
+                         <div class="underline-food text-center">📅</div>
+                    </div>
+
+                    <form id="bookingForm" onsubmit="calculateTotal(event)">
+
+                         <div class="form-group row-flex">
+                              <div class="half-width">
+                                   <label for="clientName">Full Name</label>
+                                   <input type="text" id="clientName" required placeholder="John Doe">
+                              </div>
+                              <div class="half-width">
+                                   <label for="clientPhone">Phone Number</label>
+                                   <input type="tel" id="clientPhone" required placeholder="+91 98765 43210"
+                                        pattern="[0-9+\s\-]{10,15}">
+                              </div>
+                         </div>
+
+                         <div class="form-group row-flex">
+                              <div class="half-width">
+                                   <label for="eventDate">Event Date</label>
+                                   <input type="date" id="eventDate" required>
+                              </div>
+                              <div class="half-width">
+                                   <label for="eventTime">Event Time</label>
+                                   <input type="time" id="eventTime" required>
+                              </div>
+                         </div>
+
+                         <div class="form-group">
+                              <label for="eventType">Event Type</label>
+                              <select id="eventType" required class="custom-select">
+                                   <option value="" disabled selected>Select Event Type</option>
+                                   <option value="dinner_party">Dinner Party</option>
+                                   <option value="birthday">Birthday Celebration</option>
+                                   <option value="corporate">Corporate Event</option>
+                                   <option value="wedding">Small Wedding/Anniversary</option>
+                                   <option value="date_night">Romantic Date Night</option>
+                                   <option value="others">Others</option>
+                              </select>
+                         </div>
+
+                         <div class="form-group">
+                              <label for="selectedChef">Head Chef</label>
+                              <input type="text" id="selectedChef" readonly value="Not Selected"
+                                   style="font-weight: 600; color: var(--primary-color);">
+                         </div>
+
+                         <div class="form-group row-flex">
+                              <div class="half-width">
+                                   <label for="numGuests">Number of Guests</label>
+                                   <input type="number" id="numGuests" min="1" max="50" required placeholder="e.g., 4"
+                                        oninput="liveCalculate()">
+                              </div>
+                              <div class="half-width">
+                                   <label for="pricePerHead">Selected Menu Price (₹)</label>
+                                   <input type="number" id="pricePerHead" value="0" oninput="liveCalculate()">
+                              </div>
+                         </div>
+
+                         <div class="form-group">
+                              <label for="specialRequests">Special Layout or Allergy Requests</label>
+                              <textarea id="specialRequests" rows="3"
+                                   placeholder="e.g., Peanut allergy, need a baby chair..."></textarea>
+                         </div>
+
+                         <p id="noCuisineWarning" class="warning-text hidden">Please select a menu from the Menu Page
+                              first.</p>
+
+                         <div id="liveTotalDisplay" class="live-total hidden"
+                              style="text-align: center; margin-bottom: 20px; font-size: 1.25rem; font-weight: bold; color: var(--primary-color); background: rgba(255, 255, 255, 0.8); padding: 10px; border-radius: 10px; border: 1px dashed var(--primary-color);">
+                              Estimated Cost: ₹<span id="liveTotal">0</span>
+                         </div>
+
+                         <button type="submit" class="btn btn-primary full-width glowing-btn">Book Now</button>
+                    </form>
+
+                    <div id="resultBox" class="result-box hidden slide-up-serve">
+                         <h3>Booking Confirmed!</h3>
+                         <div class="total-amount bounce-on-show">
+                              ₹<span id="totalCost">0</span>
+                         </div>
+                         <div class="icon-animation-container">
+                              <span class="serve-icon">🧑‍🍳🍽️</span>
+                         </div>
+                         <p class="success-note">Your chef is successfully booked! We will contact you shortly to
+                              confirm the details.</p>
+                    </div>
+
+               </div>
+          </div>
+     </section>
+
+     <!-- Footer -->
+     <footer class="footer">
+          <p>&copy; 2026 ChefSelect Project</p>
+     </footer>
+
+     <script src="script.js"></script>
+</body>
+
+</html>

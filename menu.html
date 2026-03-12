@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+     <meta charset="UTF-8">
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <title>Menu | ChefSelect</title>
+     <link rel="stylesheet" href="style.css">
+     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+     <!-- Navigation -->
+     <nav class="navbar solid-nav">
+          <div class="logo">
+               <span class="logo-icon">👨‍🍳</span>
+               ChefSelect
+          </div>
+          <ul class="nav-links">
+               <li><a href="index.html">Home</a></li>
+               <li><a href="index.html#about">About Us</a></li>
+               <li><a href="index.html#features">Features</a></li>
+               <li><a href="menu.html" class="active">Menu</a></li>
+          </ul>
+     </nav>
+
+     <!-- Menu Section -->
+     <section class="menu-section">
+          <div class="container container-padding">
+               <div class="menu-header">
+                    <h1 class="fade-in-text">Curated Menus</h1>
+                    <div class="underline-food"></div>
+                    <p style="font-style: italic; color: var(--primary-color); margin-bottom: 15px;">"Cooking is an art,
+                         but all art requires knowing something about the techniques and the materials."</p>
+                    <p>Select a complete culinary package for your event.</p>
+               </div>
+
+               <div class="filter-controls">
+                    <button class="filter-btn active" onclick="filterMenu('all')">All</button>
+                    <button class="filter-btn" onclick="filterMenu('veg')">Vegetarian</button>
+                    <button class="filter-btn" onclick="filterMenu('non-veg')">Non-Vegetarian</button>
+                    <button class="filter-btn" onclick="filterMenu('vegan')">Vegan</button>
+               </div>
+
+               <div class="menu-grid" id="menu-grid">
+
+                    <!-- 1. Italian -->
+                    <div class="cuisine-card slide-up-card veg">
+                         <div class="card-image-wrap">
+                              <img src="https://images.unsplash.com/photo-1595295333158-4742f28fbd85?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                                   alt="Italian Food" class="card-image">
+                              <span class="diet-badge badge-veg">Vegetarian</span>
+                         </div>
+                         <div class="card-content">
+                              <h3>Italian Vegetarian Feast</h3>
+                              <p class="chef-name"
+                                   style="color: var(--primary-color); font-weight: 600; margin-bottom: 5px;">👨‍🍳 By
+                                   Chef Ritu Dalmia</p>
+                              <p>Handmade Ravioli, Wood-fired Margherita Pizza, and Classic Tiramisu.</p>
+                              <p class="price-tag">₹700 <span class="per-head">/ guest</span></p>
+                              <button class="btn btn-outline sizzle-hover"
+                                   onclick="openModal('Italian Vegetarian Feast', 700, 'https://images.unsplash.com/photo-1595295333158-4742f28fbd85?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80', 'A complete 3-course Italian meal featuring handmade spinach and ricotta ravioli, authentic Neapolitan margherita pizza, and espresso-soaked tiramisu.', 'Chef Ritu Dalmia')">View
+                                   Details</button>
+                         </div>
+                    </div>
+
+                    <!-- 2. Chinese -->
+                    <div class="cuisine-card slide-up-card non-veg delay-1">
+                         <div class="card-image-wrap">
+                              <img src="https://images.unsplash.com/photo-1563245372-f21724e3856d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                                   alt="Chinese Food" class="card-image">
+                              <span class="diet-badge badge-nonveg">Non-Veg</span>
+                         </div>
+                         <div class="card-content">
+                              <h3>Chinese Imperial Banquet</h3>
+                              <p class="chef-name"
+                                   style="color: var(--primary-color); font-weight: 600; margin-bottom: 5px;">👨‍🍳 By
+                                   Chef Manu Chandra</p>
+                              <p>Peking Duck, Shrimp Dim Sum, and Fiery Kung Pao Chicken.</p>
+                              <p class="price-tag">₹850 <span class="per-head">/ guest</span></p>
+                              <button class="btn btn-outline sizzle-hover"
+                                   onclick="openModal('Chinese Imperial Banquet', 850, 'https://images.unsplash.com/photo-1563245372-f21724e3856d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80', 'Experience the rich flavors of China with artisan shrimp dim sum, authentic crispy Peking duck with pancakes, and wok-tossed Kung Pao chicken.', 'Chef Manu Chandra')">View
+                                   Details</button>
+                         </div>
+                    </div>
+
+                    <!-- 3. Indian -->
+                    <div class="cuisine-card slide-up-card veg delay-2">
+                         <div class="card-image-wrap">
+                              <img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                                   alt="Indian Food" class="card-image">
+                              <span class="diet-badge badge-veg">Vegetarian</span>
+                         </div>
+                         <div class="card-content">
+                              <h3>Indian Royal Thali</h3>
+                              <p class="chef-name"
+                                   style="color: var(--primary-color); font-weight: 600; margin-bottom: 5px;">👨‍🍳 By
+                                   Chef Sanjeev Kapoor</p>
+                              <p>Shahi Paneer, Dal Makhani, Butter Naan, and Gulab Jamun.</p>
+                              <p class="price-tag">₹500 <span class="per-head">/ guest</span></p>
+                              <button class="btn btn-outline sizzle-hover"
+                                   onclick="openModal('Indian Royal Thali', 500, 'https://images.unsplash.com/photo-1585937421612-70a008356fbe?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80', 'A grand Indian feast featuring rich and creamy Shahi Paneer, slow-cooked Dal Makhani, freshly baked garlic/butter naan, served with soft Gulab Jamun.', 'Chef Sanjeev Kapoor')">View
+                                   Details</button>
+                         </div>
+                    </div>
+
+                    <!-- 4. Japanese -->
+                    <div class="cuisine-card slide-up-card non-veg">
+                         <div class="card-image-wrap">
+                              <img src="https://images.unsplash.com/photo-1579871494447-9811cf80d66c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                                   alt="Japanese Sushi" class="card-image">
+                              <span class="diet-badge badge-nonveg">Non-Veg</span>
+                         </div>
+                         <div class="card-content">
+                              <h3>Japanese Sushi Boat</h3>
+                              <p class="chef-name"
+                                   style="color: var(--primary-color); font-weight: 600; margin-bottom: 5px;">👨‍🍳 By
+                                   Chef Vikramjit Roy</p>
+                              <p>Assorted Nigiri, Fresh Salmon Sashimi, and Prawn Tempura.</p>
+                              <p class="price-tag">₹1100 <span class="per-head">/ guest</span></p>
+                              <button class="btn btn-outline sizzle-hover"
+                                   onclick="openModal('Japanese Sushi Boat', 1100, 'https://images.unsplash.com/photo-1579871494447-9811cf80d66c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80', 'A highly premium spread of delicately handcrafted sushi rolls, A-grade salmon and tuna sashimi, crispy prawn tempura, and warm miso soup.', 'Chef Vikramjit Roy', true)">View
+                                   Details</button>
+                         </div>
+                    </div>
+
+                    <!-- 5. Mexican -->
+                    <div class="cuisine-card slide-up-card non-veg delay-1">
+                         <div class="card-image-wrap">
+                              <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                                   alt="Mexican Food" class="card-image">
+                              <span class="diet-badge badge-nonveg">Non-Veg</span>
+                         </div>
+                         <div class="card-content">
+                              <h3>Mexican Fiesta</h3>
+                              <p class="chef-name"
+                                   style="color: var(--primary-color); font-weight: 600; margin-bottom: 5px;">👨‍🍳 By
+                                   Chef Saransh Goila</p>
+                              <p>Beef Barbacoa Tacos, Chicken Fajitas, and Fresh Guacamole.</p>
+                              <p class="price-tag">₹650 <span class="per-head">/ guest</span></p>
+                              <button class="btn btn-outline sizzle-hover"
+                                   onclick="openModal('Mexican Fiesta', 650, 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80', 'A vibrant burst of Mexican street flavors! Includes slow-cooked beef barbacoa tacos, sizzling chicken fajitas, nachos with homemade guacamole, and churros.', 'Chef Saransh Goila')">View
+                                   Details</button>
+                         </div>
+                    </div>
+
+                    <!-- 6. Greek -->
+                    <div class="cuisine-card slide-up-card veg delay-2">
+                         <div class="card-image-wrap">
+                              <img src="https://images.unsplash.com/photo-1529042410759-befb1204b468?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                                   alt="Greek Food" class="card-image">
+                              <span class="diet-badge badge-veg">Vegetarian</span>
+                         </div>
+                         <div class="card-content">
+                              <h3>Greek Mediterranean</h3>
+                              <p class="chef-name"
+                                   style="color: var(--primary-color); font-weight: 600; margin-bottom: 5px;">👨‍🍳 By
+                                   Chef Manish Mehrotra</p>
+                              <p>Spanakopita, Veggie Moussaka, Feta Salad, and Baklava.</p>
+                              <p class="price-tag">₹750 <span class="per-head">/ guest</span></p>
+                              <button class="btn btn-outline sizzle-hover"
+                                   onclick="openModal('Greek Mediterranean', 750, 'https://images.unsplash.com/photo-1529042410759-befb1204b468?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80', 'A healthy and hearty Greek vegetarian package. Crispy spinach and feta pie (spanakopita), rich eggplant moussaka, fresh olive salad, and sweet honey baklava.', 'Chef Manish Mehrotra')">View
+                                   Details</button>
+                         </div>
+                    </div>
+
+                    <!-- 7. Thai -->
+                    <div class="cuisine-card slide-up-card non-veg">
+                         <div class="card-image-wrap">
+                              <img src="https://images.unsplash.com/photo-1559314809-0d155014e29e?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                                   alt="Thai Food" class="card-image">
+                              <span class="diet-badge badge-nonveg">Non-Veg</span>
+                         </div>
+                         <div class="card-content">
+                              <h3>Thai Street Food</h3>
+                              <p class="chef-name"
+                                   style="color: var(--primary-color); font-weight: 600; margin-bottom: 5px;">👨‍🍳 By
+                                   Chef Ananda Solomon</p>
+                              <p>Prawn Pad Thai, Chicken Green Curry, and Sticky Rice.</p>
+                              <p class="price-tag">₹600 <span class="per-head">/ guest</span></p>
+                              <button class="btn btn-outline sizzle-hover"
+                                   onclick="openModal('Thai Street Food', 600, 'https://images.unsplash.com/photo-1559314809-0d155014e29e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80', 'The perfect balance of sweet, spicy, and sour. Features authentic wok-tossed Prawn Pad Thai, aromatic Chicken Green Curry, and Mango Sticky Rice desserts.', 'Chef Ananda Solomon')">View
+                                   Details</button>
+                         </div>
+                    </div>
+
+                    <!-- 8. Lebanese -->
+                    <div class="cuisine-card slide-up-card vegan veg delay-1">
+                         <div class="card-image-wrap">
+                              <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                                   alt="Lebanese Food" class="card-image">
+                              <span class="diet-badge badge-vegan">Vegan</span>
+                         </div>
+                         <div class="card-content">
+                              <h3>Lebanese Mezze</h3>
+                              <p class="chef-name"
+                                   style="color: var(--primary-color); font-weight: 600; margin-bottom: 5px;">👨‍🍳 By
+                                   Chef Ranveer Brar</p>
+                              <p>Creamy Hummus, Crisp Falafel, Baba Ganoush, and Pita.</p>
+                              <p class="price-tag">₹550 <span class="per-head">/ guest</span></p>
+                              <button class="btn btn-outline sizzle-hover"
+                                   onclick="openModal('Lebanese Mezze', 550, 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80', 'A completely plant-based spread of traditional Middle Eastern appetizers. Enjoy velvety hummus, smoky baba ganoush, fresh tabbouleh salad, and hot falafels.', 'Chef Ranveer Brar')">View
+                                   Details</button>
+                         </div>
+                    </div>
+
+                    <!-- 9. Spanish -->
+                    <div class="cuisine-card slide-up-card non-veg delay-2">
+                         <div class="card-image-wrap">
+                              <img src="https://images.unsplash.com/photo-1515443961218-a51367888e4b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                                   alt="Spanish Food" class="card-image">
+                              <span class="diet-badge badge-nonveg">Non-Veg</span>
+                         </div>
+                         <div class="card-content">
+                              <h3>Spanish Tapas & Paella</h3>
+                              <p class="chef-name"
+                                   style="color: var(--primary-color); font-weight: 600; margin-bottom: 5px;">👨‍🍳 By
+                                   Chef Kunal Kapur</p>
+                              <p>Seafood Paella, Garlic Prawns (Gambas), and Patatas Bravas.</p>
+                              <p class="price-tag">₹950 <span class="per-head">/ guest</span></p>
+                              <button class="btn btn-outline sizzle-hover"
+                                   onclick="openModal('Spanish Tapas & Paella', 950, 'https://images.unsplash.com/photo-1515443961218-a51367888e4b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80', 'Transport your guests to Spain with our magnificent saffron-infused Seafood Paella loaded with mussels and shrimp, alongside classic tapas and warm churros.', 'Chef Kunal Kapur')">View
+                                   Details</button>
+                         </div>
+                    </div>
+
+                    <!-- 10. French -->
+                    <div class="cuisine-card slide-up-card non-veg">
+                         <div class="card-image-wrap">
+                              <img src="https://images.unsplash.com/photo-1600891964092-4316c288032e?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                                   alt="French Food" class="card-image">
+                              <span class="diet-badge badge-nonveg">Non-Veg</span>
+                         </div>
+                         <div class="card-content">
+                              <h3>French Fine Dining</h3>
+                              <p class="chef-name"
+                                   style="color: var(--primary-color); font-weight: 600; margin-bottom: 5px;">👨‍🍳 By
+                                   Chef Vineet Bhatia</p>
+                              <p>Coq au Vin, Potato Gratin, Ratatouille, and Crème Brûlée.</p>
+                              <p class="price-tag">₹1200 <span class="per-head">/ guest</span></p>
+                              <button class="btn btn-outline sizzle-hover"
+                                   onclick="openModal('French Fine Dining', 1200, 'https://images.unsplash.com/photo-1600891964092-4316c288032e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80', 'The pinnacle of culinary elegance. A classic French menu featuring chicken braised in red wine (Coq au Vin), buttery potato gratin, and a flawless vanilla bean Crème Brûlée.', 'Chef Vineet Bhatia', true)">View
+                                   Details</button>
+                         </div>
+                    </div>
+
+               </div>
+          </div>
+     </section>
+
+     <!-- Modal Section -->
+     <div id="cuisineModal" class="modal-overlay">
+          <div class="modal-content glass-effect chef-modal">
+               <span class="close-btn" onclick="closeModal()">&times;</span>
+
+               <div class="modal-layout">
+                    <div class="modal-image-container">
+                         <img id="modalImg" src="" alt="Cuisine Image" class="modal-image">
+                         <div id="modalBadge" class="modal-badge hidden"><span class="floating-icon">👨‍🍳</span> Chef's
+                              Special</div>
+                    </div>
+                    <div class="modal-details">
+                         <h2 id="modalTitle">Cuisine Name</h2>
+                         <p id="modalChefName"
+                              style="color: var(--primary-color); font-weight: 600; margin-bottom: 10px; font-size: 1.1rem;">
+                              👨‍🍳 Chef goes here</p>
+                         <div class="underline-food">🍴</div>
+                         <p id="modalDesc">Detailed description goes here.</p>
+
+                         <div class="modal-price-box">
+                              <span class="price-label">Experience Price</span>
+                              <p class="modal-price"><strong id="modalPrice">₹0</strong> <span class="per-head">/
+                                        guest</span></p>
+                         </div>
+
+                         <button class="btn btn-primary glowing-btn select-cuisine-btn full-width"
+                              onclick="selectCuisine()">Reserve This Menu</button>
+                         <p id="confirmMsg" class="confirmation-msg hidden">✅ Exquisite choice! Redirecting to
+                              booking...</p>
+                    </div>
+               </div>
+          </div>
+     </div>
+
+     <!-- Footer -->
+     <footer class="footer">
+          <p>&copy; 2026 ChefSelect Project</p>
+     </footer>
+
+     <script src="script.js"></script>
+</body>
+
+</html>
